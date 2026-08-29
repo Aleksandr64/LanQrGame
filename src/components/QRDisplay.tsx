@@ -15,7 +15,7 @@ export function QRDisplay({ value, label }: Props) {
     let cancelled = false;
     setDataUrl(null);
     setError(null);
-    QRCode.toDataURL(value, { errorCorrectionLevel: 'M', margin: 1, width: 288 })
+    QRCode.toDataURL(value, { errorCorrectionLevel: 'L', margin: 4, width: 360 })
       .then((url) => {
         if (!cancelled) setDataUrl(url);
       })
@@ -40,7 +40,7 @@ export function QRDisplay({ value, label }: Props) {
   return (
     <div className="qr-display">
       <p className="qr-display__label">{label}</p>
-      {dataUrl && <img src={dataUrl} alt={label} width={288} height={288} />}
+      {dataUrl && <img src={dataUrl} alt={label} width={360} height={360} />}
       {error && <p className="error-text">{error}</p>}
       <details className="qr-display__fallback">
         <summary>Камера не сканує? Скопіюйте код текстом</summary>
